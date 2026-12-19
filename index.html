@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="词约 WordPact 是一款离线优先的英语单词学习应用。从启蒙到雅思，通过语境跟读、听写、词义抽查与个性化复习，练习把学过的词想起来。">
+  <meta name="description" content="词约 WordPact 是一款离线优先的英语单词学习应用。从启蒙到雅思，通过语境跟读、选义与听写两轮日测、个性化复习，练习把学过的词想起来。">
   <title>词约 WordPact · 一本有记性的单词手册</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='3' y='24' font-size='23' fill='white' font-family='serif'%3EW%3C/text%3E%3Ccircle cx='27' cy='23' r='2' fill='%23d62b24'/%3E%3C/svg%3E">
   <style>:root {
@@ -54,6 +54,8 @@ h2+p,.chapter p+p{margin-top:18px}
 .questions article+article{border-top:1px solid var(--line);padding-top:28px}
 .questions p{font-size:16px;margin-top:8px}
 .install{padding-inline:5%;gap:35px}
+.install .version{font:15px/1.6 var(--mono);color:var(--ink);margin:16px 0 10px}
+.install p{text-wrap:pretty}
 .install img{border:14px solid white;box-sizing:content-box;image-rendering:pixelated}
 .install .pill{margin-top:30px}
 footer{padding:32px 0 44px}
@@ -95,6 +97,7 @@ footer .text-link{font-size:14px} footer .text-link svg{transform:rotate(-90deg)
   footer{padding:22px 0}.install img{width:172px;height:172px}
 }
 @media(max-width:370px){
+  .install h2{font-size:24px}
   .page{width:calc(100% - 32px)}.actions{gap:12px}.actions .pill{padding-inline:13px}
   .logo{font-size:28px}.features svg{width:24px}.features>div{gap:6px}
 }
@@ -121,7 +124,8 @@ footer .text-link{font-size:14px} footer .text-link svg{transform:rotate(-90deg)
 .result:not(.miss),.answer{color:var(--muted)}
 .choices{gap:12px;min-height:50px}
 .practice{border:1px solid var(--ink);border-radius:4px;padding:8px 22px;min-height:44px;font-weight:500;font-size:15px}
-.practice:hover:not(:disabled),.right,[data-do=next],.choices button:last-child{color:white;background:var(--ink)}
+.practice:hover:not(:disabled),.right,[data-do=next],[data-do=quiz],[data-do=dictate],.choices button:last-child{color:white;background:var(--ink)}
+.practice:disabled{opacity:1;cursor:default}
 .sentence{font:32px/1.36 var(--serif);text-wrap:balance}
 mark{color:var(--red);background:none}
 .masked{letter-spacing:-.05em}
@@ -137,7 +141,8 @@ mark{color:var(--red);background:none}
 @media(max-width:540px){
   .intro p{font-size:15px}.intro h3{font-size:20px}.demo{padding-inline:12px}
   .bookline select{padding-inline:4px}.modes button,.result{font-size:13px}
-  .sentence{font-size:26px}.choices .practice{padding-inline:16px}
+  .sentence{font-size:26px}.choices .practice,.options .practice{padding-inline:12px}
+  .bookline{font-size:13px}.bookline select{max-width:50%}
   .tray,.slots{gap:4px}.tray button,.slots button{padding-inline:6px;min-width:27px}
 }
 </style>
@@ -204,7 +209,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
   </section>
   <div class="features">
     <div><svg viewBox="0 0 52 52"><path d="M26 43Q17 36 4 39V10q14-2 22 5 8-7 22-5v29q-13-3-22 4Zm0-28v28M9 17q7-1 12 2M9 23q7-1 12 2M9 29q7-1 12 2"/><path class="red" d="M34 10v15l4-4 4 3V9"/></svg><div><h3>分阶段学习</h3>按目标选词书</div></div>
-    <div><svg viewBox="0 0 52 52"><path d="m12 32-3 11 11-3 26-26-8-8Zm1 0 7 7m11-26 8 8M16 36l19-19M5 9h17M5 16h10"/><path class="red" d="M26 43q9-2 21-1"/></svg><div><h3>听写与抽查</h3>既会认，也会拼</div></div>
+    <div><svg viewBox="0 0 52 52"><path d="m12 32-3 11 11-3 26-26-8-8Zm1 0 7 7m11-26 8 8M16 36l19-19M5 9h17M5 16h10"/><path class="red" d="M26 43q9-2 21-1"/></svg><div><h3>选义与听写</h3>既会认，也会拼</div></div>
     <div><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="20"/><path d="M26 12v14l10 6M6 26h4m32 0h4M26 42v4"/><circle class="red fill" cx="26" cy="26" r="2.5"/></svg><div><h3>间隔复习</h3>易忘的词，更早再见</div></div>
     <div><svg viewBox="0 0 52 52"><path d="M6 35v-9a20 20 0 0 1 40 0v9M6 31h6v11H9q-3 0-3-3Zm40 0h-6v11h3q3 0 3-3ZM12 28h4v17h-4Zm28 0h-4v17h4Z"/><path class="red" d="M22 28v5m4-10v15m4-11v7"/></svg><div><h3>随身电台</h3>听单词，也听例句</div></div>
   </div>
@@ -215,13 +220,13 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
       <p>选一本适合你的词书，定下每日新词量。到期的旧词单独安排复习，不占新词名额。</p>
       <div class="intro">
         <h3>先想词义，再放进句子里</h3><p>根据第一反应选「陌生」「模糊」或「认识」。读完例句，遮住目标词，看看自己能不能补全。</p>
-        <h3>听到会拼，看到会认</h3><p>日测听写当天的新词，也会抽查旧词。根据熟悉程度，拼字块或独立输入。打开「月历」，还能抽查近七天或当月学过的词，看英文选词义。</p>
+        <h3>日测先选义，再听写</h3><p>同一组词，分两轮考。先看英文，从四个选项里选出词义。再听发音，用字母或字块拼词，也可以自己输入。两轮分开看成绩，一眼看出哪些词还没认准，哪些词会认但不会拼。</p>
       </div>
     </div>
     <div class="demo" hidden>
-      <div class="bookline"><label for="books">选一本词书试学</label><select id="books"></select></div>
+      <div class="bookline"><label for="books">选词书，试学一个词</label><select id="books"></select></div>
       <div class="modes" role="group" aria-label="切换试学方式">
-        <button>回想词义</button><button>语境精读</button><button>日测听写</button><button>抽查词义</button>
+        <button>回想词义</button><button>语境精读</button><button>日测选义</button><button>日测听写</button>
       </div>
       <div id="sample"></div><div id="sound-status" role="status"></div>
     </div>
@@ -263,15 +268,18 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
     <div><div class="label">04 <i></i> 使用指南</div><h2>常见问题</h2></div>
     <div class="questions">
       <article><h3>有哪些词书可以选？</h3><p>从英语启蒙、小学、初中、高中，到大学四级、六级、考研和雅思。选择当前的学习阶段，再设定每天能练完的新词量。</p></article>
-      <article><h3>每天都要复习所有旧词吗？</h3><p>不用。词约结合单词难度、熟悉程度和跨日回想表现安排复习。学完词书后，还可以按巩固计划继续练习。</p></article>
+      <article><h3>日测会考哪些词？</h3><p>当天的新词全部考，旧词根据熟悉程度、难度和过往表现抽查。比如今天学了 8 个新词，抽到 2 个旧词，就做 10 道选义题和 10 道听写题。同一个词两轮都答错，订正时能看到两道题，错词本只收一次。</p></article>
+      <article><h3>每天都要复习所有旧词吗？</h3><p>不用。词约结合单词难度、熟悉程度和跨日回想表现安排复习。打开「月历」，可以用选义题抽查近七天或当月学过的词。学完词书后，还可以按巩固计划继续练习。</p></article>
       <article><h3>没网络也能学吗？</h3><p>词库和学习记录保存在设备上。启蒙、小学、初中的美音例句随安装包提供，其他阶段可提前下载对应的离线例句包。</p></article>
     </div>
   </section>
   <section id="download" class="install">
-    <div><h2>从今天的第一个词开始。</h2><p>在 Android 手机上打开安装页，或用手机扫码下载词约。</p>
-      <a class="pill" href="https://www.pgyer.com/df6c762233692ae3ac38e06824b97bae" target="_blank" rel="noopener noreferrer"><svg><use href="#down"/></svg>前往蒲公英下载</a>
+    <div><h2>从今天的第一个词开始。</h2>
+      <p class="version">Android 0.4.1 · 版本码 68</p>
+      <p>用安卓手机点下方按钮，或扫码安装。<br>请直接更新，卸载会清除本机学习记录。</p>
+      <a class="pill" href="https://www.pgyer.com/225f7cdc502d056da79301223bb8af3e" target="_blank" rel="noopener noreferrer"><svg><use href="#down"/></svg>前往蒲公英下载</a>
     </div>
-    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQIAAAECCAIAAACaLU4HAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAGDklEQVR4nO3dMa4sNRAF0Atik2TELIiYjGU+MgI8EiXLVfbjnxN+zXTP9Jsr65fK5Z++vr4CP7afb38AuE8MQAxADCBiAEl+Wf/p199+n/8c//jrzz/+9S/r51lfszr1rtVr16lcee/z9D35135jVgMQAxADiBhAxADysVK0qtQH9pyqqFTedarqcupdfdWSU0/1VO2o4u5vzGoAYgBiABEDiBhAipWi1WTV5VQ/zKl3neqZmey0OfUJV321o8nfmNUAxADEACIGEDGAbFeKJvXt9jpV5Th1ncl9bX29QH21oz5WAxADEAOIGEDEAPItKkV7lYe+jp3JWT3ru/q+V99kp/dZDUAMQAwgYgARA8h2pWiyS+TUHrFTKhWVU109p+51t+dqz+S9rAYgBiAGEDGAiAGkWCm62zey15/T95qK1+61eu0Z3v2NWQ1ADEAMIGIAEQNI8tPX19ftz/AfXpsOXbl7xWuTuivXqTCnCL4lMQAxADGAiAFkeE5R32Se12ZTV6486W6H1eq1PjGrAYgBiAFEDCBiANnefbb3//HJyTx7V568Tt9k7Ndmd1euPNn1tLIagBiAGEDEACIGkI+Vor150af6PfbuVXF3es8ppyoqp578a3Ow956P1QDEAMQAIgYQMYBszyn6jtWAVV/PzN1pQq/toeurIuopgmPEAMQAxAAiBpBiT9Hk+V97XpuZPFkFOlXLOtWpdapKNjkn3GoAYgBiABEDiBhAij1Fk301FXc7UiZ7XfqqbZOfsPKuPadqYlYDEAMQA4gYQMQAcn332d3T2yfv1Vc/6dvbtefuKWZ7rAYgBiAGEDGAiAHkY6Xo7m6mypUrJmsRr333irvTjSbrZhVWAxADEAOIGEDEANK6+6xynYrX6hV9p9u/379UMdlTtMfuM/hADEAMQAwgYgAZrhSdcrfz57WpTZV7vT+TvKKvBmU1ADEAMYCIAUQMINtnn92tD6zunpy1p+973a1cfcd+M6sBiAGIAUQMIGIA2e4pWn3HLqPKdSomKzN399Ct+q5z6l2VT2g1ADEAMYCIAUQMIMWJ1qv36zCTU27uzsp+bQr3XXu/XqsBiAGIAUQMIGIA+bj7bHWq32PvNX0Vnoq+fXZ7V+7rDjpVbZuctnSq3mU1ADEAMYCIAUQMIAd3n61e65mpuNu/9FqN5bXT4vpYDUAMQAwgYgARA0hx99nd6dB9vS6n6jmT3S+v1WH6nuEeZ5/BJjEAMQAxgIgBZLtSNFmZqXh/pnRFXy9Qxd3a0Wrye1kNQAxADCBiABEDSHFO0eruiVen3D01rGKy6jI5c7vi1O9HTxGUiAGIAYgBRAwgrT1Fe17bl7S623P1f30+d6ckWQ1ADEAMIGIAEQPIdk/Rqu9/8a+dWbZ3r71v8dp878mzz/oqaXqK4AMxADEAMYCIAaR191nlXX11j706Q98so73XVO7+I5/ydupeVgMQAxADiBhAxABSrBRNnhG251Rv0t2Onb0rT9bf+jq1Jmt0eorgAzEAMQAxgIgBpHX3Wd88n8mdbpOzgyb3dvU59S0mK41WAxADEAOIGEDEAFKsFPV1pLw/IXl1al/bqflLfXOc+p5zXxfW3r2sBiAGIAYQMYCIAWT47LPJc7sq7p5iVrnOnu948lpF33O2GoAYgBhAxAAiBpCPlaLX3J3V0/euynX2TNbN+nq3Jp+G1QDEAMQAIgYQMYB83H022SWyqkwlWj9h3zTmyTpVxeRMpL7rnJoidYrVAMQAxAAiBhAxgBycU7Sn7+T6yVPMXqtBVV7z/9hnt3L2GWwSAxADEAOIGEAenFP02tnxe3ev6JtK9B1nEJ2y93e3GoAYgBhAxAAiBpBiT9Fr+iohk2fQv7bLb+81e0++cp3JM+asBiAGIAYQMYCIAeSbVor6up4qXjsJ7lRFZe9ek3v6+u5lNQAxADGAiAFEDCDblaLJ3puKyRpL3+zl16Ze9/2V92o+fZ1jVgMQAxADiBhAxABSnFM06e7+r9fu3ncqfd90oz2T91pZDUAMQAwgYgARA8jHShH8aKwGIAYgBhAxgIgBJPkbdvfm0jnk3ZgAAAAASUVORK5CYII=" width="172" height="172" alt="词约 Android 版蒲公英安装二维码">
+    <img src="data:image/png;base64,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" width="172" height="172" alt="扫码前往蒲公英安装词约 Android 0.4.1">
   </section>
 </main>
 <footer><a class="logo" href="#top">WordPact<span>.</span><strong>词约</strong></a><a href="#top" class="text-link">回到顶部 <svg><use href="#arrow"/></svg></a></footer>
@@ -322,10 +330,11 @@ function shuffled(items) {
   }
   return items;
 }
-let mode = 0, blocks, picks;
+let mode = 0, blocks, picks, meaningResult;
 function show(next) {
   stopReading();
   mode = next;
+  if (mode !== 3) meaningResult = '未作答';
   modes.forEach((b, i) => b.setAttribute('aria-pressed', i === mode));
   const {word, ipa, meaning, others, sentence, translation} = lessons[books.selectedIndex];
   const heading = '<div class="english" lang="en">'+word+'</div>';
@@ -333,17 +342,19 @@ function show(next) {
     sample.innerHTML = heading+'<div class="ipa">'+ipa+speaker+'</div><div class="answer" aria-live="polite">先想一想，它是什么意思？</div>'+
       '<div class="choices">'+['陌生','模糊','认识'].map(s=>button('reveal',s)).join('')+'</div>';
   } else if (mode === 1) {
-    sample.innerHTML = '<div class="sentence" lang="en">'+sentence.replace(word,'<mark>'+word+'</mark>')+'</div><p>'+translation+'</p>'+button('hide','遮词回想');
+    sample.innerHTML = '<div class="sentence" lang="en">'+sentence.replace(word,'<mark>'+word+'</mark>')+'</div><p>'+translation+'</p>'+
+      '<div class="choices">'+button('hide','遮词回想')+button('quiz','进入日测')+'</div>';
   } else if (mode === 2) {
+    sample.innerHTML = heading+'<div class="options">'+shuffled([...others,meaning]).map(t=>button('pick',t)).join('')+
+      '</div><div class="result" role="status">选出正确的中文意思。</div>';
+  } else {
     blocks = shuffled(word === 'afternoon' ? ['af','ter','noon'] : [...word]);
     if (blocks.join('') === word) blocks.unshift(blocks.pop());
     picks = [];
     sample.innerHTML = '<div class="ipa">'+meaning+speaker+'</div><div class="slots" aria-label="已拼字块"></div>'+
       '<div class="tray">'+blocks.map((t,i)=>button('take',t).replace('<button','<button data-i="'+i+'"')).join('')+'</div>'+
       '<div class="result" role="status">按顺序点字块，点上方字块可退回。</div>'+button('reset','重新拼写');
-  } else {
-    sample.innerHTML = heading+'<div class="options">'+shuffled([...others,meaning]).map(t=>button('pick',t)).join('')+
-      '</div><div class="result" role="status">选出正确的中文意思。</div>'+button('reset','再试一次');
+    readWord(sample.querySelector('[data-do=sound]'));
   }
 }
 function spell() {
@@ -352,8 +363,16 @@ function spell() {
   sample.querySelector('.slots').innerHTML=picks.map(i=>button('undo',blocks[i])).join('');
   sample.querySelectorAll('.tray button').forEach((b,i)=>b.disabled=picks.includes(i));
   const status=sample.querySelector('.result');
-  status.classList.toggle('miss',done && text!==word);
-  status.textContent=done ? (text===word ? '拼对了！'+word : '再试一次，正确拼写是 '+word+'。') : '按顺序点字块，点上方字块可退回。';
+  if (!done) {
+    status.textContent='按顺序点字块，点上方字块可退回。';
+    return;
+  }
+  const score=(label,value)=>'<span class="'+(value==='错误'?'miss':'')+'">'+label+' '+value+'</span>';
+  status.innerHTML=score('选义',meaningResult)+' · '+score('听写',text===word?'正确':'错误');
+  if (text!==word) status.append(document.createElement('br'),'正确拼写是 '+word);
+  sample.querySelectorAll('.slots button').forEach(b=>b.disabled=true);
+  sample.querySelector('[data-do=reset]').outerHTML=button('quiz','重做日测');
+  sample.querySelector('[data-do=quiz]').focus({preventScroll:true});
 }
 sample.addEventListener('click', event => {
   const el=event.target.closest('button');
@@ -367,6 +386,8 @@ sample.addEventListener('click', event => {
       sample.querySelector('[data-do=next]').focus({preventScroll:true});
       break;
     case 'next': show(1); modes[1].focus({preventScroll:true}); break;
+    case 'quiz': show(2); sample.querySelector('[data-do=pick]').focus({preventScroll:true}); break;
+    case 'dictate': show(3); sample.querySelector('[data-do=sound]').focus({preventScroll:true}); break;
     case 'hide': {
       const mark=sample.querySelector('mark');
       const masked=mark.classList.toggle('masked');
@@ -376,14 +397,19 @@ sample.addEventListener('click', event => {
     }
     case 'take': picks.push(Number(el.dataset.i)); spell(); break;
     case 'undo': picks.splice([...el.parentElement.children].indexOf(el),1); spell(); break;
-    case 'reset': show(mode); break;
+    case 'reset': picks=[]; spell(); break;
     case 'pick': {
       const correct=el.textContent===meaning;
-      el.classList.add(correct?'right':'miss');
+      meaningResult=correct?'正确':'错误';
+      if (!correct) el.classList.add('miss');
+      sample.querySelectorAll('.options button').forEach(b=>{
+        b.disabled=true;
+        if (b.textContent===meaning) b.classList.add('right');
+      });
       const status=sample.querySelector('.result');
-      status.textContent=correct?'答对了！'+word+' 是「'+meaning+'」。':'再想想，换一个选项试试。';
-      if (correct) sample.querySelectorAll('.options button').forEach(b=>b.disabled=true);
-      else el.disabled=true;
+      status.textContent=(correct?'答对了！':'答错了。')+word+' 是「'+meaning+'」。';
+      sample.insertAdjacentHTML('beforeend',button('dictate','进入听写'));
+      sample.querySelector('[data-do=dictate]').focus({preventScroll:true});
       break;
     }
   }
